@@ -1,40 +1,55 @@
 # FORM & FOUND — E-Commerce Storefront
 
-A responsive React e-commerce front end built for the Module 4 milestone project. FORM & FOUND uses an editorial catalogue-inspired interface and the **Fake Store API** for live product data.
+A responsive e-commerce storefront built with React for the Module 4 milestone project. FORM & FOUND features an editorial catalogue-inspired design and uses the **Fake Store API** to fetch product data.
+
+## Live Demo
+
+**[Visit FORM & FOUND](https://form-and-found-ten.vercel.app)**
 
 ## Features
 
-### Core milestone requirements
-- Fetches the product catalogue from `GET https://fakestoreapi.com/products`.
-- Product cards display the product image, title, price and rating.
-- Loading, error and retry states while products are fetched.
-- Product detail routes at `/product/:id`, fetched from the single-product endpoint.
-- Add products to the cart from listing cards and product detail pages.
-- Cart quantity increase/decrease, remove item, item subtotal and grand total.
+### Core Features
+- Displays products fetched from the Fake Store API.
+- Product cards show images, titles, prices and ratings.
+- Individual product detail pages.
+- Add products to the shopping cart.
+- Increase or decrease product quantities.
+- Remove products from the cart.
+- Automatic subtotal and grand total calculation.
 - Live cart item-count badge in the navigation.
 - React Router navigation and a 404 page.
-- Responsive layouts for desktop, tablet and mobile.
+- Responsive layout for desktop, tablet and mobile.
+- Loading, error and retry states.
 
-### Additional features
-- Category filter populated using `GET /products/categories`.
-- Live title search and price sorting.
+### Additional Features
+- Product category filtering.
+- Product search by title.
+- Price sorting.
 - Cart persistence using localStorage.
 - Wishlist saved in localStorage.
-- Demo sign-in and registration screens, local profile, demo checkout and order history. These are front-end demonstrations only; there is no authentication server or payment integration.
+- Demo sign-in and registration screens.
+- Local user profile and order history.
+- Demo checkout experience.
 
-## Tech stack
-- React 18 and functional components
-- Vite
-- React Router DOM
-- Context API and React hooks (`useState`, `useEffect`, `useMemo`)
-- Fake Store API
-- Plain CSS
-- Lucide React icons
-- Browser localStorage for cart, wishlist and demo account/order data
+*Note: Authentication, checkout and order history are front-end demonstrations using browser storage. They do not connect to a real authentication server or payment gateway.*
 
-## API integration
+## Tech Stack
 
-Base URL: `https://fakestoreapi.com`
+- **Frontend:** React 18
+- **Build Tool:** Vite
+- **Routing:** React Router DOM
+- **State Management:** Context API and React Hooks
+- **API:** Fake Store API
+- **Styling:** HTML and CSS
+- **Icons:** Lucide React
+- **Storage:** Browser localStorage
+- **Deployment:** Vercel
+
+## API Integration
+
+The project uses the Fake Store API:
+
+**Base URL:** `https://fakestoreapi.com`
 
 | Purpose | Endpoint |
 |---|---|
@@ -43,60 +58,94 @@ Base URL: `https://fakestoreapi.com`
 | All categories | `GET /products/categories` |
 | Products by category | `GET /products/category/:categoryName` |
 
-The API response is normalised in `src/services/api.js` so the UI can consistently use the image URL and numeric rating. Fake Store API does not persist cart operations. The cart is therefore managed locally with React Context and localStorage.
+API responses are handled in `src/services/api.js` and normalised for use throughout the application.
 
-## Run locally
+Cart and wishlist operations are managed locally using React Context and localStorage because the API does not provide persistent cart functionality.
 
-Requirements: Node.js and npm.
+## Getting Started
+
+### Prerequisites
+- Node.js
+- npm
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/michelles1302/Milestone-Projects.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd Milestone-Projects/ShopSphere
+```
+
+Install dependencies:
 
 ```bash
 npm install
+```
+
+Start the development server:
+
+```bash
 npm run dev
 ```
 
-Open the local URL printed by Vite.
+Open the local URL displayed in the terminal.
 
-Create a production build:
+### Production Build
 
 ```bash
 npm run build
 ```
 
-Preview the production build:
+To preview the production build:
 
 ```bash
 npm run preview
 ```
 
-## Project structure
+## Project Structure
 
 ```text
-src/
-  components/   Reusable product cards, layout and UI states
-  context/      Cart, wishlist, account and toast state
-  hooks/        Product data hook
-  pages/        Home, shop, product, cart and supporting pages
-  services/     Fake Store API requests and response normalisation
-  styles.css    Responsive application styles
+ShopSphere/
+├── public/
+├── src/
+│   ├── components/
+│   ├── context/
+│   ├── hooks/
+│   ├── pages/
+│   ├── services/
+│   └── styles.css
+├── index.html
+├── package.json
+├── vite.config.js
+└── README.md
 ```
 
 ## Deployment
 
-The project includes `vercel.json` for SPA route rewrites. Import the public GitHub repository into Vercel, keep the default Vite settings (`npm run build`, output directory `dist`), and deploy. Add the final live URL here after deployment.
+The application is deployed using **Vercel**.
 
-**Live URL:** _Add after deployment._
+**Live URL:** https://form-and-found-ten.vercel.app
 
 ## Screenshots
 
-Add genuine desktop and mobile screenshots after running the project:
+### Desktop View
+![FORM & FOUND Desktop](screenshots/desktop.png)
 
-- `screenshots/desktop.png`
-- `screenshots/mobile.png`
+### Mobile View
+![FORM & FOUND Mobile](screenshots/mobile.png)
 
-## AI usage note
+## AI Usage Note
 
-AI assistance was used to help plan the interface, scaffold components, debug code and prepare documentation. The project should be reviewed and understood by the student before submission.
+AI assistance was used during the development process for interface planning, component development, debugging and documentation. The implementation was reviewed and tested as part of the project.
 
-## Important note
+## Important Note
 
-This is a student front-end demonstration. Login, checkout and order history are stored locally in the browser and do not connect to a real account, payment gateway or delivery service. Do not enter real passwords or payment information.
+FORM & FOUND is a student front-end project. Login, registration, checkout and order history are demonstration features that use browser localStorage. They do not process real payments or connect to a delivery service.
+
+Do not enter real passwords or payment information.
