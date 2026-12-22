@@ -2,6 +2,12 @@
 
 A responsive, browser-based personal finance tracker built with **HTML5, CSS3 and vanilla JavaScript (ES6+)**. Add income and expenses, see your balance update instantly, filter activity, and keep your data between visits.
 
+## Live Demo
+
+**[Open PocketTrack](https://pockettrack-rosy.vercel.app)**
+
+A responsive income and expense tracker built using HTML, CSS and vanilla JavaScript.
+
 ## Features
 
 ### Core requirements
