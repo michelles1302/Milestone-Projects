@@ -1,39 +1,17 @@
-import { useParams, Link } from 'react-router-dom'
-import { ArrowLeft, Heart, Minus, Plus, ShoppingBag, Star } from 'lucide-react'
-import { useProduct } from '../hooks/useProduct'
+import { useEffect, useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import { ArrowLeft, ArrowRight, Heart, Minus, Plus, ShoppingBag, Star } from 'lucide-react'
+import { getProduct } from '../services/api'
 import { useCart } from '../context/CartContext'
 import { useWishlist } from '../context/WishlistContext'
-import { formatPrice } from '../utils/format'
-import Loader from '../components/Loader'
-import ErrorState from '../components/ErrorState'
-
-export default function ProductDetails() {
-  const { id } = useParams()
-  const { product, loading, error } = useProduct(id)
-  const { addToCart } = useCart()
-  const { toggleWishlist, isWishlisted } = useWishlist()
-
-  if (loading) return <Loader label="Loading product details..." />
-  if (error || !product) return <ErrorState message={error || 'We could not find that product.'} />
-
-  return (
-    <section className="detail-section section-wrap">
-      <Link to="/" className="back-link"><ArrowLeft size={16} /> Back to discover</Link>
-      <div className="detail-layout">
-        <div className="detail-image"><img src={product.image} alt={product.title} /></div>
-        <div className="detail-copy">
-          <span className="eyebrow">{product.category}</span>
-          <h1>{product.title}</h1>
-          <div className="detail-rating"><span className="rating"><Star size={15} fill="currentColor" /> {product.rating?.rate}</span><span>{product.rating?.count} reviews</span></div>
-          <div className="detail-price">{formatPrice(product.price)}</div>
-          <p className="detail-description">{product.description}</p>
-          <div className="detail-actions">
-            <button className="primary-button" onClick={() => addToCart(product)}><ShoppingBag size={17} /> Add to bag</button>
-            <button className={`secondary-icon-button ${isWishlisted(product.id) ? 'is-active' : ''}`} onClick={() => toggleWishlist(product)} aria-label="Toggle wishlist"><Heart size={19} fill={isWishlisted(product.id) ? 'currentColor' : 'none'} /></button>
-          </div>
-          <div className="detail-perks"><div>✓ <span>Simple, secure demo checkout</span></div><div>✓ <span>Cart saved on this device</span></div><div>✓ <span>Product data from Fake Store API</span></div></div>
-        </div>
-      </div>
-    </section>
-  )
+import { useToast } from '../context/ToastContext'
+import { money } from '../components/ProductCard'
+export default function ProductDetails(){
+ const {id}=useParams(); const [product,setProduct]=useState(null); const [loading,setLoading]=useState(true); const [error,setError]=useState(''); const [qty,setQty]=useState(1); const [image,setImage]=useState(0)
+ const {addToCart}=useCart(); const {isWishlisted,toggleWishlist}=useWishlist(); const notify=useToast()
+ useEffect(()=>{let active=true;setLoading(true);getProduct(id).then(p=>{if(active)setProduct(p)}).catch(e=>{if(active)setError(e.message)}).finally(()=>{if(active)setLoading(false)});return()=>{active=false}},[id])
+ if(loading)return <div className="state-panel"><h2>Finding that piece...</h2></div>
+ if(error||!product)return <div className="state-panel"><h2>We couldn't find that piece.</h2><Link to="/shop">Back to the shop</Link></div>
+ const images=product.images?.length?product.images:[product.thumbnail]
+ return <section className="detail-page"><Link to="/shop" className="back-link"><ArrowLeft size={16}/> BACK TO THE COLLECTION</Link><div className="detail-layout"><div className="detail-gallery"><div className="detail-main-image"><img src={images[image]} alt={product.title}/></div><div className="detail-thumbs">{images.slice(0,4).map((src,i)=><button className={i===image?'active':''} key={src} onClick={()=>setImage(i)}><img src={src} alt={`${product.title} view ${i+1}`}/></button>)}</div></div><div className="detail-copy"><span className="eyebrow">{product.category.replaceAll('-',' ')} / № {String(product.id).padStart(3,'0')}</span><h1>{product.title}</h1><div className="detail-rating"><Star size={15} fill="currentColor"/> {Number(product.rating).toFixed(1)} <span>· {product.ratingCount} customer ratings</span></div><div className="detail-price">{money(product.price)} <small>USD</small></div><p>{product.description}</p><div className="detail-quantity"><span>QUANTITY</span><div><button onClick={()=>setQty(Math.max(1,qty-1))}><Minus size={14}/></button><b>{qty}</b><button onClick={()=>setQty(Math.min(99,qty+1))}><Plus size={14}/></button></div></div><div className="detail-actions"><button className="button-dark" onClick={()=>{addToCart(product,qty);notify('Added to your bag')}}><ShoppingBag size={17}/> Add to bag</button><button className={`button-icon ${isWishlisted(product.id)?'is-saved':''}`} onClick={()=>{toggleWishlist(product);notify(isWishlisted(product.id)?'Removed from saved pieces':'Saved for later')}}><Heart fill={isWishlisted(product.id)?'currentColor':'none'}/></button></div><div className="detail-facts"><div><b>01 / DELIVERY</b><span>Complimentary delivery over $100</span></div><div><b>02 / CARE</b><span>Choose well. Keep what you love.</span></div><div><b>03 / NOTE</b><span>Demo store — no real payment is collected.</span></div></div></div></div></section>
 }

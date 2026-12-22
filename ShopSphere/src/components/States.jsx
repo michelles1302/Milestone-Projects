@@ -1,0 +1,3 @@
+export function LoadingState() { return <div className="loading-grid">{Array.from({length:8}, (_,i)=><div className="skeleton-card" key={i}><div/><span/><i/></div>)}</div> }
+export function ErrorState({ message, retry }) { return <div className="state-panel"><span className="eyebrow">A SMALL INTERRUPTION</span><h2>That didn't load.</h2><p>{message}</p>{retry && <button className="button-dark" onClick={retry}>Try again</button>}</div> }
+export function EmptyState({ title, text, action, to }) { return <div className="state-panel"><span className="eyebrow">A LITTLE SPACE TO FILL</span><h2>{title}</h2><p>{text}</p>{action && <a className="button-dark" href={to || '/shop'}>{action}</a>}</div> }

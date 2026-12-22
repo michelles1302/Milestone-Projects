@@ -1,49 +1,70 @@
-# ShopSphere — E-Commerce Storefront
+# FORM & FOUND — E-Commerce Storefront
 
-A responsive React storefront built with the Fake Store API. Users can browse products, search and filter the catalogue, view product details, save favourites, and manage a persistent shopping cart.
+A responsive React e-commerce front end built for the Module 4 milestone project. FORM & FOUND uses an editorial catalogue-inspired interface and the **Fake Store API** for live product data.
 
 ## Features
 
-- Product catalogue fetched from `https://fakestoreapi.com/products`
-- Category list fetched from the API
-- Search by product title, category filtering, and price/rating sorting
-- Product details route (`/product/:id`)
-- Cart: add, remove, update quantities, item count, subtotal and shipping estimate
-- Cart persistence with `localStorage`
-- Wishlist saved in `localStorage`
-- Demo checkout form (no real payment processing)
-- Light/dark theme preference saved locally
-- Loading, error, empty-cart, empty-results and 404 states
-- Responsive layout for mobile, tablet and desktop
+### Core milestone requirements
+- Fetches the product catalogue from `GET https://fakestoreapi.com/products`.
+- Product cards display the product image, title, price and rating.
+- Loading, error and retry states while products are fetched.
+- Product detail routes at `/product/:id`, fetched from the single-product endpoint.
+- Add products to the cart from listing cards and product detail pages.
+- Cart quantity increase/decrease, remove item, item subtotal and grand total.
+- Live cart item-count badge in the navigation.
+- React Router navigation and a 404 page.
+- Responsive layouts for desktop, tablet and mobile.
 
-## Screenshots
-
-<img width="1887" height="955" alt="Screenshot 2026-12-11 205439" src="https://github.com/user-attachments/assets/239282c0-5acc-44cf-9fc9-16fa8b93179a" />
-<img width="1885" height="950" alt="Screenshot 2026-12-11 205458" src="https://github.com/user-attachments/assets/8871a65a-4f09-4a53-bf55-58d3318bad51" />
-<img width="1888" height="953" alt="Screenshot 2026-12-11 205522" src="https://github.com/user-attachments/assets/81611180-e3ec-42dc-a1c9-c874abd78069" />
-<img width="1911" height="962" alt="Screenshot 2026-12-11 205603" src="https://github.com/user-attachments/assets/cb05ad58-aa74-4436-8987-2fdeb4c7e016" />
-<img width="1878" height="935" alt="Screenshot 2026-12-11 205625" src="https://github.com/user-attachments/assets/d18150e4-66e8-465f-b47c-806163e2ed35" />
-<img width="1917" height="952" alt="Screenshot 2026-12-11 205638" src="https://github.com/user-attachments/assets/af7f3974-5278-4418-936b-b02251b63841" />
+### Additional features
+- Category filter populated using `GET /products/categories`.
+- Live title search and price sorting.
+- Cart persistence using localStorage.
+- Wishlist saved in localStorage.
+- Demo sign-in and registration screens, local profile, demo checkout and order history. These are front-end demonstrations only; there is no authentication server or payment integration.
 
 ## Tech stack
+- React 18 and functional components
+- Vite
+- React Router DOM
+- Context API and React hooks (`useState`, `useEffect`, `useMemo`)
+- Fake Store API
+- Plain CSS
+- Lucide React icons
+- Browser localStorage for cart, wishlist and demo account/order data
 
-React, Vite, React Router, Context API, React Hooks, Fetch API, CSS, Lucide React and Fake Store API.
+## API integration
+
+Base URL: `https://fakestoreapi.com`
+
+| Purpose | Endpoint |
+|---|---|
+| All products | `GET /products` |
+| Single product | `GET /products/:id` |
+| All categories | `GET /products/categories` |
+| Products by category | `GET /products/category/:categoryName` |
+
+The API response is normalised in `src/services/api.js` so the UI can consistently use the image URL and numeric rating. Fake Store API does not persist cart operations. The cart is therefore managed locally with React Context and localStorage.
 
 ## Run locally
 
-Requirements: Node.js 18+ and npm.
+Requirements: Node.js and npm.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite (usually `http://localhost:5173`).
+Open the local URL printed by Vite.
 
 Create a production build:
 
 ```bash
 npm run build
+```
+
+Preview the production build:
+
+```bash
 npm run preview
 ```
 
@@ -51,29 +72,31 @@ npm run preview
 
 ```text
 src/
-  components/   Reusable UI components
-  context/      Global cart and wishlist state
-  hooks/        API data hooks
-  pages/        Route-level page components
-  utils/        Shared formatting helpers
-  App.jsx
-  main.jsx
-  index.css
+  components/   Reusable product cards, layout and UI states
+  context/      Cart, wishlist, account and toast state
+  hooks/        Product data hook
+  pages/        Home, shop, product, cart and supporting pages
+  services/     Fake Store API requests and response normalisation
+  styles.css    Responsive application styles
 ```
-
-## API
-
-- `GET https://fakestoreapi.com/products`
-- `GET https://fakestoreapi.com/products/categories`
-- `GET https://fakestoreapi.com/products/:id`
-
-The Fake Store API is a demo API. Cart, wishlist and theme data are stored in browser `localStorage`; they are not sent to the API.
 
 ## Deployment
 
-Deploy the repository to Vercel or Netlify. Use the following settings:
+The project includes `vercel.json` for SPA route rewrites. Import the public GitHub repository into Vercel, keep the default Vite settings (`npm run build`, output directory `dist`), and deploy. Add the final live URL here after deployment.
 
-- Build command: `npm run build`
-- Output directory: `dist`
+**Live URL:** _Add after deployment._
 
-For client-side routing, configure your host to rewrite unknown paths to `/index.html` (Vercel generally handles Vite SPA routing; for Netlify add a `_redirects` file containing `/* /index.html 200` in the public folder).
+## Screenshots
+
+Add genuine desktop and mobile screenshots after running the project:
+
+- `screenshots/desktop.png`
+- `screenshots/mobile.png`
+
+## AI usage note
+
+AI assistance was used to help plan the interface, scaffold components, debug code and prepare documentation. The project should be reviewed and understood by the student before submission.
+
+## Important note
+
+This is a student front-end demonstration. Login, checkout and order history are stored locally in the browser and do not connect to a real account, payment gateway or delivery service. Do not enter real passwords or payment information.

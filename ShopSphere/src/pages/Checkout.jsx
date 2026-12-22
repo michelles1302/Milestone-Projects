@@ -1,30 +1,16 @@
 import { useState } from 'react'
-import { CheckCircle2 } from 'lucide-react'
-import { Link, Navigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { ArrowLeft, ArrowRight, LockKeyhole } from 'lucide-react'
 import { useCart } from '../context/CartContext'
-import { formatPrice } from '../utils/format'
-
-export default function Checkout() {
-  const { cart, subtotal, clearCart } = useCart()
-  const [submitted, setSubmitted] = useState(false)
-  if (!cart.length && !submitted) return <Navigate to="/cart" replace />
-  if (submitted) return <section className="empty-cart section-wrap"><div className="success-icon"><CheckCircle2 size={34} /></div><span className="eyebrow">ORDER CONFIRMED</span><h1>You're all<br /><em>set.</em></h1><p>This is a demo checkout. No payment was processed.</p><Link to="/" className="primary-button">Back to shopping</Link></section>
-
-  return (
-    <section className="checkout-section section-wrap">
-      <span className="eyebrow">ALMOST THERE</span><h1>Checkout<span>.</span></h1>
-      <div className="checkout-layout">
-        <form className="checkout-form" onSubmit={e => { e.preventDefault(); clearCart(); setSubmitted(true) }}>
-          <h2>Delivery details</h2>
-          <div className="form-row"><label>First name<input required placeholder="Alex" /></label><label>Last name<input required placeholder="Morgan" /></label></div>
-          <label>Email address<input type="email" required placeholder="alex@example.com" /></label>
-          <label>Address<input required placeholder="Street address" /></label>
-          <div className="form-row"><label>City<input required placeholder="City" /></label><label>Postal code<input required placeholder="Postal code" /></label></div>
-          <button className="primary-button" type="submit">Place demo order · {formatPrice(subtotal)}</button>
-          <p className="demo-note">This is a frontend-only checkout simulation. Do not enter real payment details.</p>
-        </form>
-        <aside className="order-summary"><span className="eyebrow">IN YOUR BAG</span><h2>{cart.length} products</h2>{cart.map(item => <div className="checkout-item" key={item.id}><span>{item.title} × {item.quantity}</span><strong>{formatPrice(item.price * item.quantity)}</strong></div>)}<div className="summary-total"><span>Subtotal</span><strong>{formatPrice(subtotal)}</strong></div></aside>
-      </div>
-    </section>
-  )
+import { useAccount } from '../context/AccountContext'
+import { useToast } from '../context/ToastContext'
+import { money } from '../components/ProductCard'
+export default function Checkout(){
+ const {cart,subtotal,clearCart}=useCart(); const {user,placeOrder}=useAccount(); const navigate=useNavigate(); const notify=useToast()
+ const [form,setForm]=useState({name:user?.name||'',email:user?.email||'',address:'',city:'',postal:'',country:'United States'}); const [method,setMethod]=useState('card'); const [error,setError]=useState('')
+ const shipping=subtotal>=100?0:8; const total=subtotal+shipping
+ const change=e=>setForm({...form,[e.target.name]:e.target.value})
+ const submit=e=>{e.preventDefault();if(!form.name||!form.email.includes('@')||!form.address||!form.city||!form.postal){setError('Please complete all delivery details.');return}const order=placeOrder(cart,total,shipping);clearCart();notify('Your order has been placed');navigate(`/order/${order.id}`)}
+ if(!cart.length)return <section className="state-panel"><h2>Your bag is empty.</h2><Link to="/shop">Return to the shop</Link></section>
+ return <section className="page-section checkout-page"><Link to="/cart" className="back-link"><ArrowLeft size={15}/> BACK TO YOUR BAG</Link><div className="checkout-heading"><span className="eyebrow">THE LAST FEW DETAILS</span><h1>Make it <em>yours.</em></h1><p>This is a demonstration checkout. No payment is collected.</p></div><div className="checkout-layout"><form className="checkout-form" onSubmit={submit}><div className="form-section-head"><span>01</span><h2>Delivery details</h2></div><div className="form-grid"><label>Full name<input name="name" value={form.name} onChange={change} required/></label><label>Email address<input name="email" type="email" value={form.email} onChange={change} required/></label><label className="wide">Street address<input name="address" value={form.address} onChange={change} required placeholder="House number and street"/></label><label>City<input name="city" value={form.city} onChange={change} required/></label><label>Postal code<input name="postal" value={form.postal} onChange={change} required/></label><label className="wide">Country<input name="country" value={form.country} onChange={change}/></label></div><div className="form-section-head"><span>02</span><h2>Payment method</h2></div><div className="payment-options"><label><input type="radio" name="method" checked={method==='card'} onChange={()=>setMethod('card')}/> Card (demo)</label><label><input type="radio" name="method" checked={method==='cash'} onChange={()=>setMethod('cash')}/> Pay on delivery (demo)</label></div>{error&&<p className="form-error">{error}</p>}<button className="button-dark full-button" type="submit">Place demo order <ArrowRight size={16}/></button><p className="secure-note"><LockKeyhole size={14}/> No real payment details are requested or stored.</p></form><aside className="checkout-summary"><span className="eyebrow">YOUR ORDER</span><h2>{cart.length} selected {cart.length===1?'piece':'pieces'}</h2>{cart.map(item=><div className="checkout-product" key={item.id}><img src={item.thumbnail} alt=""/><span>{item.title}<small>Qty {item.quantity}</small></span><b>{money(item.price*item.quantity)}</b></div>)}<div className="summary-line"><span>Subtotal</span><b>{money(subtotal)}</b></div><div className="summary-line"><span>Delivery</span><b>{shipping?money(shipping):'Complimentary'}</b></div><div className="summary-total"><span>Total</span><strong>{money(total)}</strong></div></aside></div></section>
 }

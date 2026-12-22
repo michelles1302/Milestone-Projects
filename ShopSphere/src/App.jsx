@@ -1,36 +1,17 @@
-import { useEffect, useState } from 'react'
 import { Route, Routes } from 'react-router-dom'
-import Navbar from './components/Navbar'
-import Footer from './components/Footer'
+import { Header, Footer } from './components/Layout'
 import Home from './pages/Home'
+import Shop from './pages/Shop'
+import SearchPage from './pages/Search'
+import Collections from './pages/Collections'
+import About from './pages/About'
 import ProductDetails from './pages/ProductDetails'
 import Cart from './pages/Cart'
-import Wishlist from './pages/Wishlist'
 import Checkout from './pages/Checkout'
+import Wishlist from './pages/Wishlist'
+import Auth from './pages/Auth'
+import Account from './pages/Account'
+import Orders from './pages/Orders'
+import OrderConfirmation from './pages/OrderConfirmation'
 import NotFound from './pages/NotFound'
-
-export default function App() {
-  const [dark, setDark] = useState(() => localStorage.getItem('shopsphere-theme') === 'dark')
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-    localStorage.setItem('shopsphere-theme', dark ? 'dark' : 'light')
-  }, [dark])
-
-  return (
-    <div className="app-shell">
-      <Navbar dark={dark} onToggleTheme={() => setDark(value => !value)} />
-      <main className="page-main">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/product/:id" element={<ProductDetails />} />
-          <Route path="/cart" element={<Cart />} />
-          <Route path="/wishlist" element={<Wishlist />} />
-          <Route path="/checkout" element={<Checkout />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </main>
-      <Footer />
-    </div>
-  )
-}
+export default function App(){return <div id="top" className="app-shell"><Header/><main><Routes><Route path="/" element={<Home/>}/><Route path="/shop" element={<Shop/>}/><Route path="/search" element={<SearchPage/>}/><Route path="/collections" element={<Collections/>}/><Route path="/about" element={<About/>}/><Route path="/product/:id" element={<ProductDetails/>}/><Route path="/cart" element={<Cart/>}/><Route path="/checkout" element={<Checkout/>}/><Route path="/wishlist" element={<Wishlist/>}/><Route path="/login" element={<Auth/>}/><Route path="/register" element={<Auth mode="register"/>}/><Route path="/account" element={<Account/>}/><Route path="/orders" element={<Orders/>}/><Route path="/order/:id" element={<OrderConfirmation/>}/><Route path="*" element={<NotFound/>}/></Routes></main><Footer/></div>}
